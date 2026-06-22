@@ -1,27 +1,23 @@
-#container {
+.task-card {
+  border-radius: 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.done {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.empty {
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  color: gray;
+  border-radius: 12px;
+}
+ion-item {
+  margin-bottom: 12px;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
+ion-button {
+  margin-top: 15px;
 }

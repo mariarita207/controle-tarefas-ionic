@@ -1,20 +1,48 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Controle de Tarefas</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-card *ngFor="let t of tarefas">
+
+    <ion-card-header>
+      <ion-card-title>
+        {{ t.titulo }}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>{{ t.descricao }}</p>
+
+      <p>
+        Status:
+        <strong [style.color]="t.concluida ? 'green' : 'red'">
+          {{ t.concluida ? 'Concluída' : 'Pendente' }}
+        </strong>
+      </p>
+
+      <ion-button size="small" color="success" (click)="concluir(t)">
+        Concluir
+      </ion-button>
+
+      <ion-button size="small" color="danger" (click)="excluir(t.id)">
+        Excluir
+      </ion-button>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <ion-button expand="block" (click)="abrirNovaTarefa()">
+    ➕ Nova Tarefa
+  </ion-button>
+
+  <ion-button expand="block" color="secondary" (click)="abrirApi()">
+  🌐 API Externa
+</ion-button>
+
 </ion-content>
